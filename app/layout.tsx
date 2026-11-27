@@ -1,6 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Expletus_Sans,
+  Sansation,
+  DM_Sans,
+  Inria_Serif,
+  Exo,
+} from "next/font/google";
 import "./globals.css";
+import Image from "next/image";
+
+const inriaSerif = Inria_Serif({
+  variable: "--font-inria-serif",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const exo = Exo({
+  variable: "--font-exo",
+  subsets: ["latin"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -9,6 +29,22 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const expletusSans = Expletus_Sans({
+  variable: "--font-expletus-sans",
+  subsets: ["latin"],
+});
+
+const sansation = Sansation({
+  variable: "--font-sansation",
+  subsets: ["latin"],
+  weight: "300",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
@@ -21,7 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${expletusSans.variable}
+       ${sansation.variable} ${dmSans.variable} ${inriaSerif.variable} ${exo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 @theme inline {
@@ -10,12 +10,35 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-expletus-sans: var(--font-expletuSans);
+  --font-inria-serif: var(--font-inria-serif);
+  --font-dm-sans: var(--font-dm-sans);
+  --font-exo: var(--font-exo);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+  }
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes slideOut {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+html:active-view-transition(slideleft) {
+  &::view-transition-old(root) {
+    animation: slideOut 0.4s;
+  }
+  &::view-transition-new(root) {
+    animation: slideIn 0.4s;
   }
 }
 
